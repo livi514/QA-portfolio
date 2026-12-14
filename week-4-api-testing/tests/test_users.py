@@ -206,8 +206,7 @@ def test_put_replaces_user():
 def test_put_non_existent_user():
     """Negative test: PUTting to a non-existent user.
     According to the REST spec, PUT to a non-existent resource should either
-    create it (201) or return 404. JSONPlaceholder returns 500, which indicates
-    the server does not handle this case gracefully — this would be a bug on a real API.
+    create it (201) or return 404. JSONPlaceholder currently returns 404.
     """
     url = f"{BASE_URL}/users/999"
     data = {
@@ -230,7 +229,7 @@ def test_put_non_existent_user():
         },
     }
     response = requests.put(url, json=data)
-    assert response.status_code == 500, f"Expected 500 but got {response.status_code}"
+    assert response.status_code == 404, f"Expected 404 but got {response.status_code}"
 
 
 # PATCH tests

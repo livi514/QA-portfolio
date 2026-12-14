@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             playwright_cache_path: ~/.cache/ms-playwright
           - os: windows-latest
             playwright_cache_path: ~\AppData\Local\ms-playwright
