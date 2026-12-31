@@ -12,9 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         # macos-latest queues on ARM64 capacity. macos-15-intel avoids that queue and runs the Intel macOS image.
-        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
         include:
-          - os: ubuntu-24.04
+          - os: ubuntu-latest
             playwright_cache_path: ~/.cache/ms-playwright
           - os: windows-latest
             playwright_cache_path: ~\AppData\Local\ms-playwright
