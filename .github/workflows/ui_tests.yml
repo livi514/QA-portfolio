@@ -12,9 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         # macos-latest queues on ARM64 capacity. macos-15-intel avoids that queue and runs the Intel macOS image.
-        os: [ubuntu-latest, windows-latest, macos-15-intel]
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             playwright_cache_path: ~/.cache/ms-playwright
           - os: windows-latest
             playwright_cache_path: ~\AppData\Local\ms-playwright
@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ matrix.playwright_cache_path }}
-          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('requirements.txt') }}
       - name: Install Playwright browsers
         run: playwright install --with-deps chromium firefox webkit
       - name: Run tests
